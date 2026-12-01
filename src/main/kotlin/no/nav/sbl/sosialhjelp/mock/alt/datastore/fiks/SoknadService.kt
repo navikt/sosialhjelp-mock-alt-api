@@ -153,6 +153,7 @@ class SoknadService(
             add(
                 JsonVedtakFattet(
                     saksreferanse = saksReferanse,
+                    vedtaksreferanse = UUID.randomUUID().toString(),
                     vedtaksfil = JsonVedtaksfil(JsonDokumentlagerFilreferanse(UUID.randomUUID().toString())),
                     hendelsestidspunkt = tidspunkt,
                     utfall =
