@@ -1,6 +1,5 @@
 package no.nav.sbl.sosialhjelp.mock.alt.integrations.wellknown
 
-import tools.jackson.core.exc.StreamReadException
 import com.nimbusds.jwt.SignedJWT
 import no.nav.sbl.sosialhjelp.mock.alt.integrations.wellknown.model.AzuredingsResponse
 import no.nav.sbl.sosialhjelp.mock.alt.integrations.wellknown.model.TokenResponse
@@ -17,6 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
+import tools.jackson.core.exc.StreamReadException
 import tools.jackson.module.kotlin.readValue
 
 @RestController
