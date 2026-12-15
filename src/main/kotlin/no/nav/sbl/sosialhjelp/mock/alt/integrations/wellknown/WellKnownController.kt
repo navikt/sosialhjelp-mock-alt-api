@@ -1,6 +1,5 @@
 package no.nav.sbl.sosialhjelp.mock.alt.integrations.wellknown
 
-import com.fasterxml.jackson.core.JsonParseException
 import com.nimbusds.jwt.SignedJWT
 import no.nav.sbl.sosialhjelp.mock.alt.integrations.wellknown.model.AzuredingsResponse
 import no.nav.sbl.sosialhjelp.mock.alt.integrations.wellknown.model.TokenResponse
@@ -17,6 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
+import tools.jackson.core.exc.StreamReadException
 import tools.jackson.module.kotlin.readValue
 
 @RestController
@@ -75,7 +75,7 @@ class WellKnownController(
     ): TokenResponse {
         val params =
             runCatching { objectMapper.readValue<HashMap<String, String>>(body) }
-                .getOrElse { if (it is JsonParseException) splitFormParams(body) else throw it }
+                .getOrElse { if (it is StreamReadException) splitFormParams(body) else throw it }
 
         if (params.containsKey("assertion") && params.containsKey("grant_type")) {
             log.info("Utveksler token for $issuer")
