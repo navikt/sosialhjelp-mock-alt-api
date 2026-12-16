@@ -1,7 +1,7 @@
 package no.nav.sbl.sosialhjelp.mock.alt.utils
 
+import com.nimbusds.jwt.JWTParser
 import no.nav.sbl.sosialhjelp.mock.alt.objectMapper
-import no.nav.security.token.support.core.jwt.JwtToken
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import org.springframework.http.HttpHeaders
@@ -61,7 +61,7 @@ fun hentFnrFraTokenNoDefault(headers: HttpHeaders): String? {
     if (token != null) {
         if (token.isNotEmpty()) {
             val tokenString = token.first().split(" ")[1]
-            return runCatching { JwtToken(tokenString).subject }
+            return runCatching { JWTParser.parse(tokenString).jwtClaimsSet.subject }
                 .getOrElse { if (it is ParseException) null else throw it }
         }
     }

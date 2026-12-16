@@ -7,7 +7,6 @@ import no.nav.sbl.sosialhjelp.mock.alt.integrations.wellknown.model.WellKnown
 import no.nav.sbl.sosialhjelp.mock.alt.objectMapper
 import no.nav.sbl.sosialhjelp.mock.alt.utils.logger
 import no.nav.security.mock.oauth2.MockOAuth2Server
-import no.nav.security.token.support.core.configuration.ProxyAwareResourceRetriever
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.ModelAttribute
@@ -22,7 +21,6 @@ import tools.jackson.module.kotlin.readValue
 @RestController
 class WellKnownController(
     @param:Value("\${host_address}") private val hostAddress: String,
-    private val proxyAwareResourceRetriever: ProxyAwareResourceRetriever,
     private val mockOAuth2Server: MockOAuth2Server,
 ) {
     @GetMapping("/well-known/{issuer}")
@@ -62,10 +60,10 @@ class WellKnownController(
     fun getMockAltJwks(
         @PathVariable(value = "issuer") issuer: String,
     ): String {
-        val jwksUrl = mockOAuth2Server.jwksUrl(issuer)
-        val data = proxyAwareResourceRetriever.retrieveResource(jwksUrl.toUrl())
         log.info("Henter jwks for issuer=$issuer")
-        return data.content
+        return mockOAuth2Server.config.tokenProvider
+            .publicJwkSet(issuer)
+            .toString()
     }
 
     @PostMapping("/token/{issuer}", produces = ["application/json;charset=UTF-8"])

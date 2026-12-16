@@ -199,7 +199,7 @@ From `gradle/libs.versions.toml`:
 |---------|---------|
 | `sosialhjelp-common-api` | NAV shared types/DTOs |
 | `soknadsosialhjelp-filformat` | DIGISOS file format definitions |
-| `token-validation-spring` | NAV JWT token validation |
+| `nimbus-jose-jwt` | JWT parsing for mock-user selection |
 | `mock-oauth2-server` | OAuth2/OIDC mock for testing |
 | `springdoc-openapi` | Swagger/OpenAPI documentation |
 
