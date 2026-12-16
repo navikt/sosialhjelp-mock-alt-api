@@ -20,7 +20,12 @@ group = "no.nav.sbl"
 
 version = "0.0.1-SNAPSHOT"
 
-java.sourceCompatibility = JavaVersion.VERSION_21
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
 
 val githubUser: String? by project
 val githubPassword: String? by project
@@ -102,7 +107,7 @@ tasks.withType<DependencyUpdatesTask> {
 kotlin {
     compilerOptions {
         freeCompilerArgs = listOf("-Xjsr305=strict")
-        jvmTarget.set(JvmTarget.JVM_21)
+        jvmTarget.set(JvmTarget.JVM_25)
     }
 }
 

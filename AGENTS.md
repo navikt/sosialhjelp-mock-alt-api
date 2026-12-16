@@ -9,7 +9,7 @@
 **Team**: teamdigisos@nav.no / #team_digisos (Slack)
 
 **Tech Stack**:
-- Kotlin 2.3 / JDK 21
+- Kotlin 2.3 / JDK 25
 - Spring Boot 4.x
 - Gradle with Kotlin DSL + version catalog
 - Jackson 3.x for JSON
