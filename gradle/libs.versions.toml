@@ -4,7 +4,7 @@ spring-boot = "4.2.0"
 coroutines = "1.11.0"
 sosialhjelp_common = "3.0.1"
 filformat = "1.20261029.69"
-token_validation = "7.1.6"
+nimbus_jose_jwt = "10.11"
 jackson = "3.3.0"
 fasterxml_jackson = "2.23.0"
 springdoc = "3.2.1"
@@ -27,8 +27,7 @@ jackson-module-kotlin = { module = "tools.jackson.module:jackson-module-kotlin",
 fasterxml-jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version.ref = "fasterxml_jackson" }
 sosialhjelp-common-api = { module = "no.nav.sosialhjelp:sosialhjelp-common-api", version.ref = "sosialhjelp_common" }
 soknadsosialhjelp-filformat = { module = "no.nav.sbl.dialogarena:soknadsosialhjelp-filformat", version.ref = "filformat" }
-token-validation-spring = { module = "no.nav.security:token-validation-spring", version.ref = "token_validation" }
-token-validation-spring-test = { module = "no.nav.security:token-validation-spring-test", version.ref = "token_validation" }
+nimbus-jose-jwt = { module = "com.nimbusds:nimbus-jose-jwt", version.ref = "nimbus_jose_jwt" }
 mock-oauth2-server = { module = "no.nav.security:mock-oauth2-server", version.ref = "mock_oauth2_server" }
 springdoc-openapi-starter-webmvc-ui = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "springdoc" }
 springdoc-openapi-starter-common = { module = "org.springdoc:springdoc-openapi-starter-common", version.ref = "springdoc" }
